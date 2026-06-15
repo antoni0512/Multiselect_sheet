@@ -28,7 +28,7 @@ export const DetailedLogs = () => {
       <Panel
         title="Run Log"
         subtitle={`${filtered.length} of ${LOGS.length} lines`}
-        className="bg-[#0B0F19] border-gray-800"
+        className="bg-[#0B0F19] border-gray-800 [&>div:first-child]:border-gray-800 [&_h3]:text-gray-100 [&_p]:text-gray-400"
         testid="panel-logs"
         actions={
           <div className="relative">
