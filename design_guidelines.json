@@ -1,0 +1,150 @@
+{
+  "theme_and_archetype": {
+    "theme": "Light",
+    "archetype": "4 (Swiss & High-Contrast)",
+    "description": "An executive-grade, authority-driven regression dashboard. Prioritizes clarity, truth, and function over decoration. Uses stark white backgrounds, dense structural grids, high-contrast typography, and strictly functional color coding."
+  },
+  "fonts": {
+    "heading": {
+      "family": "Cabinet Grotesk, sans-serif",
+      "import_url": "https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700,400&display=swap",
+      "usage": "H1-H4, KPI values, major section headers. Use tracking-tight."
+    },
+    "body": {
+      "family": "'IBM Plex Sans', sans-serif",
+      "import_url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap",
+      "usage": "UI labels, table data, body text, sidebar links."
+    },
+    "mono": {
+      "family": "'JetBrains Mono', monospace",
+      "import_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap",
+      "usage": "Detailed logs, test case IDs, environment versions."
+    }
+  },
+  "colors": {
+    "background": {
+      "page": "#F8F9FA",
+      "surface": "#FFFFFF",
+      "surface_hover": "#F1F3F5"
+    },
+    "text": {
+      "primary": "#111827",
+      "secondary": "#4B5563",
+      "tertiary": "#9CA3AF"
+    },
+    "brand": {
+      "primary": "#002FA7",
+      "primary_hover": "#002380"
+    },
+    "semantic": {
+      "pass": {
+        "text": "#047857",
+        "bg": "#D1FAE5",
+        "border": "#34D399",
+        "chart": "#10B981"
+      },
+      "fail": {
+        "text": "#B91C1C",
+        "bg": "#FEE2E2",
+        "border": "#F87171",
+        "chart": "#EF4444"
+      },
+      "warn_skip": {
+        "text": "#B45309",
+        "bg": "#FEF3C7",
+        "border": "#FBBF24",
+        "chart": "#F59E0B"
+      },
+      "blocked": {
+        "text": "#334155",
+        "bg": "#F1F5F9",
+        "border": "#94A3B8",
+        "chart": "#64748B"
+      }
+    },
+    "border": "#E5E7EB"
+  },
+  "layout_and_spacing": {
+    "strategy": "The 'Control Room' Grid",
+    "global_padding": "p-8",
+    "structure": {
+      "sidebar": "w-64 fixed left-0 top-0 bottom-0 bg-white border-r border-gray-200 flex flex-col",
+      "topbar": "h-16 border-b border-gray-200 bg-white flex items-center justify-between px-8 ml-64 sticky top-0 z-50",
+      "main_content": "ml-64 p-8 min-h-screen bg-[#F8F9FA]"
+    },
+    "grid_classes": {
+      "dashboard_container": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+      "kpi_row": "col-span-full grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4",
+      "main_chart": "col-span-2 lg:col-span-3 min-h-[400px]",
+      "side_chart": "col-span-1 min-h-[400px]",
+      "full_width_table": "col-span-full"
+    }
+  },
+  "components": {
+    "kpi_card": {
+      "classes": "bg-white border border-gray-200 rounded-sm p-6 flex flex-col justify-between transition-transform hover:-translate-y-1 hover:shadow-lg",
+      "title_classes": "text-sm uppercase tracking-[0.2em] text-gray-500 font-medium mb-2",
+      "value_classes": "text-4xl font-heading font-bold tracking-tight text-gray-900"
+    },
+    "status_badge": {
+      "classes": "inline-flex items-center px-2.5 py-0.5 rounded-sm text-xs font-medium border uppercase tracking-wider",
+      "pass": "bg-green-100 text-green-800 border-green-200",
+      "fail": "bg-red-100 text-red-800 border-red-200",
+      "skip": "bg-amber-100 text-amber-800 border-amber-200"
+    },
+    "buttons": {
+      "primary": "bg-[#002FA7] text-white px-4 py-2 rounded-sm font-medium hover:bg-[#002380] transition-colors flex items-center gap-2",
+      "outline": "border border-gray-300 text-gray-700 bg-white px-4 py-2 rounded-sm font-medium hover:bg-gray-50 transition-colors flex items-center gap-2",
+      "ghost": "text-gray-600 px-3 py-2 rounded-sm font-medium hover:bg-gray-100 transition-colors flex items-center gap-2"
+    },
+    "charts": {
+      "recharts_guidelines": "Use precise, flat colors without gradients. Grid lines should be very subtle (#E5E7EB, strokeDasharray '3 3'). Tooltips must be dark-themed (bg-gray-900 text-white) for contrast."
+    },
+    "data_table": {
+      "container": "bg-white border border-gray-200 rounded-sm overflow-hidden",
+      "header": "bg-gray-50 border-b border-gray-200 text-xs uppercase tracking-wider text-gray-500 font-medium",
+      "row": "border-b border-gray-100 hover:bg-gray-50 transition-colors",
+      "cell": "px-6 py-4 text-sm text-gray-700 whitespace-nowrap"
+    }
+  },
+  "navigation_structure": {
+    "groups": [
+      {
+        "name": "Overview & Summaries",
+        "items": ["Executive Overview", "Test Summary", "Pass/Fail Trends", "Automation Coverage"]
+      },
+      {
+        "name": "Modules & Environments",
+        "items": ["Module-wise Results", "Environment-wise", "Browser Compatibility"]
+      },
+      {
+        "name": "Defects & Failures",
+        "items": ["Defect Summary", "Severity Breakdown", "Failed Test Analysis", "Detailed Logs"]
+      },
+      {
+        "name": "Operations & Metadata",
+        "items": ["Release Comparison", "Performance Tests", "Test Owners"]
+      }
+    ]
+  },
+  "icons": {
+    "library": "@phosphor-icons/react",
+    "installation": "yarn add @phosphor-icons/react",
+    "usage": "Use 'weight=\"regular\"' for sidebar, 'weight=\"fill\"' for active states or critical badges."
+  },
+  "testing": {
+    "guidelines": "All interactive elements must include a data-testid attribute formatted as kebab-case and role-based (e.g., data-testid='tab-executive-overview', data-testid='export-pdf-btn')."
+  },
+  "media": {
+    "placeholder_user_avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
+    "notes": "No large images required for this executive dashboard. Focus entirely on data visualization, typography, and spacing."
+  },
+  "instructions_to_main_agent": [
+    "Implement the 14 tabs using a collapsible or statically visible left sidebar grouped by logical categories.",
+    "The Topbar must contain global context selectors: Release Version, Environment, Date Range, and an Export Button.",
+    "Build a custom 'Control Room' grid for the 'Executive Overview' dashboard. Place the most critical metric (e.g., North Star 'Overall Pass Rate') in the top-left KPI card.",
+    "Do not use generic font Inter. Apply Cabinet Grotesk for headings and IBM Plex Sans for tables/body.",
+    "Ensure all data-testid attributes are injected across the navigation and table components.",
+    "Utilize Recharts for data visualization strictly adhering to the semantic color palette defined."
+  ]
+}
