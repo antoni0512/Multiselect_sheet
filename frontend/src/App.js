@@ -1,90 +1,51 @@
 import React, { useState } from "react";
 import "./App.css";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "sonner";
-import { Sidebar } from "./components/dashboard/Sidebar";
-import { Topbar } from "./components/dashboard/Topbar";
-
-import { ExecutiveOverview } from "./views/ExecutiveOverview";
-import { TestSummary } from "./views/TestSummary";
-import { PassFailTrends } from "./views/PassFailTrends";
-import { AutomationCoverage } from "./views/AutomationCoverage";
-import { ModuleResults } from "./views/ModuleResults";
-import { EnvironmentWise } from "./views/EnvironmentWise";
-import { BrowserCompatibility } from "./views/BrowserCompatibility";
-import { DefectSummary } from "./views/DefectSummary";
-import { SeverityBreakdown } from "./views/SeverityBreakdown";
-import { FailedTestAnalysis } from "./views/FailedTestAnalysis";
-import { DetailedLogs } from "./views/DetailedLogs";
-import { ReleaseComparison } from "./views/ReleaseComparison";
-import { PerformanceTests } from "./views/PerformanceTests";
-import { TestOwners } from "./views/TestOwners";
+import { Activity } from "lucide-react";
+import { SHEETS } from "./data/mockData";
+import { TabsBar } from "./components/dashboard/TabsBar";
+import { SheetView } from "./components/dashboard/SheetView";
 
 function App() {
-  const [release, setRelease] = useState("R-2026.02");
-  const [env, setEnv] = useState("all");
+  const [activeId, setActiveId] = useState(SHEETS[0].id);
+  const activeSheet = SHEETS.find((s) => s.id === activeId) || SHEETS[0];
 
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Sidebar />
-        <Topbar
-          release={release}
-          setRelease={setRelease}
-          env={env}
-          setEnv={setEnv}
-        />
-        <main className="ml-64 min-h-[calc(100vh-64px)] bg-[#F8F9FA]">
-          <div className="px-8 py-8 fade-up" key={`${release}-${env}`}>
-            <Routes>
-              <Route
-                path="/"
-                element={<Navigate to="/executive-overview" replace />}
-              />
-              <Route
-                path="/executive-overview"
-                element={<ExecutiveOverview />}
-              />
-              <Route path="/test-summary" element={<TestSummary />} />
-              <Route path="/pass-fail-trends" element={<PassFailTrends />} />
-              <Route
-                path="/automation-coverage"
-                element={<AutomationCoverage />}
-              />
-              <Route path="/module-results" element={<ModuleResults />} />
-              <Route path="/environment-wise" element={<EnvironmentWise />} />
-              <Route
-                path="/browser-compatibility"
-                element={<BrowserCompatibility />}
-              />
-              <Route path="/defect-summary" element={<DefectSummary />} />
-              <Route
-                path="/severity-breakdown"
-                element={<SeverityBreakdown />}
-              />
-              <Route
-                path="/failed-test-analysis"
-                element={<FailedTestAnalysis />}
-              />
-              <Route path="/detailed-logs" element={<DetailedLogs />} />
-              <Route
-                path="/release-comparison"
-                element={<ReleaseComparison />}
-              />
-              <Route
-                path="/performance-tests"
-                element={<PerformanceTests />}
-              />
-              <Route path="/test-owners" element={<TestOwners />} />
-              <Route
-                path="*"
-                element={<Navigate to="/executive-overview" replace />}
-              />
-            </Routes>
+    <div className="App min-h-screen bg-[#F8F9FA]">
+      {/* Top brand strip */}
+      <header
+        data-testid="app-header"
+        className="h-[60px] bg-white border-b border-gray-200 sticky top-0 z-30"
+      >
+        <div className="h-full px-8 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 bg-[#002FA7] rounded-sm flex items-center justify-center">
+              <Activity className="w-5 h-5 text-white" strokeWidth={2.5} />
+            </div>
+            <div>
+              <div className="font-heading font-bold text-[15px] leading-tight tracking-tight text-gray-900">
+                Regression Report Console
+              </div>
+              <div className="text-[10px] uppercase tracking-[0.2em] text-gray-500 font-medium">
+                Atlas Banking · R-2026.02 · B-2026.02.14-rc3
+              </div>
+            </div>
           </div>
-        </main>
-        <Toaster position="top-right" richColors />
-      </BrowserRouter>
+          <div className="text-[11px] text-gray-500 font-mono">
+            {SHEETS.length} sheets loaded
+          </div>
+        </div>
+      </header>
+
+      {/* Tabs */}
+      <TabsBar sheets={SHEETS} activeId={activeId} onSelect={setActiveId} />
+
+      {/* Sheet content */}
+      <main className="px-8 py-8" key={activeSheet.id}>
+        <SheetView sheet={activeSheet} />
+      </main>
+
+      <Toaster position="top-right" richColors />
     </div>
   );
 }
